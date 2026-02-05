@@ -25,7 +25,7 @@ UI PROGRESS LEDGER
 Scaffolding
 [X] Tailwind + globals sanity check
 [X] App layout shell
-[ ] Dashboard page skeleton
+[X] Dashboard page skeleton
 
 Input
 [X] CSV upload component
