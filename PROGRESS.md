@@ -20,8 +20,34 @@ Services
 State
 [X] useWorkoutData hook
 
-UI
-[ ] CSV upload component
-[ ] base UI primitives
-[ ] chart components
-[ ] dashboard page wiring
+UI PROGRESS LEDGER
+
+Scaffolding
+[X] Tailwind + globals sanity check
+[ ] App layout shell
+[ ] Dashboard page skeleton
+
+Input
+[X] CSV upload component
+[ ] Upload state handling (idle / loading / error)
+
+UI Primitives
+[ ] Button
+[ ] Card
+[ ] Select
+[ ] EmptyState
+[ ] LoadingState
+
+Visualization Containers
+[ ] ChartCard wrapper
+[ ] MetricSummary grid
+
+Charts
+[ ] Volume over time
+[ ] Exercise progression
+[ ] Frequency heatmap
+
+Integration
+[ ] Wire charts to state
+[ ] Conditional rendering (no data vs data)
+[ ] Basic responsiveness
