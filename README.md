@@ -1,4 +1,15 @@
-# Strong CSV Visualizer
+## Getting Started
 
-A client-side web application for analyzing and visualizing workout data exported from the Strong app.
-The system is designed to be static, privacy-preserving, maintainable, and extensible, with no dedicated backend.
+First, run the development server:
+
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
