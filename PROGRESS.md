@@ -1,24 +1,24 @@
 PROGRESS LEDGER
 
 Domain
-[ ] strongCSV raw typings
-[ ] normalized domain models
-[ ] strong CSV normalizer
+[X] strongCSV raw typings
+[X] normalized domain models
+[X] strong CSV normalizer
 
 Analytics
-[ ] volume metrics
-[ ] 1RM metrics
-[ ] frequency metrics
-[ ] trend aggregations
+[X] volume metrics
+[X] 1RM metrics
+[X] frequency metrics
+[X] trend aggregations
 
 Services
-[ ] CSV parsing wrapper
+[X] CSV parsing wrapper
 [ ] optional CSV web worker
 [ ] Google Sheets auth
 [ ] Google Sheets writer
 
 State
-[ ] useWorkoutData hook
+[X] useWorkoutData hook
 
 UI
 [ ] CSV upload component
