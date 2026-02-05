@@ -24,7 +24,7 @@ UI PROGRESS LEDGER
 
 Scaffolding
 [X] Tailwind + globals sanity check
-[ ] App layout shell
+[X] App layout shell
 [ ] Dashboard page skeleton
 
 Input
