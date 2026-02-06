@@ -43,11 +43,20 @@ Visualization Containers
 [ ] MetricSummary grid
 
 Charts
-[ ] Volume over time
-[ ] Exercise progression
-[ ] Frequency heatmap
+[X] Volume over time
+[X] 1RM Progress
+[X] Max Weight Progress
+[X] Max Reps
+[ ] Total Volume Added
+[ ] Total Volume per exercise
+[ ] Exercise frequency
+[ ] Weekday heatmap
 
 Integration
 [ ] Wire charts to state
 [ ] Conditional rendering (no data vs data)
 [ ] Basic responsiveness
+
+Accessibility
+[ ] Dark mode
+[ ] Swtich between imperial and metric system
