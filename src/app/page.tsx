@@ -7,6 +7,7 @@ import { UploadCSV } from "@/components/UploadCSV";
 import { useWorkoutData } from "@/state/useWorkoutData";
 import { ChartCard } from "@/components/charts/ChartCard";
 import { VolumeOverTime } from "@/components/charts/VolumeOverTime";
+import { OneRMProgress } from "@/components/charts/OneRMProgress";
 
 type State =
   | { status: "idle" }
@@ -61,7 +62,9 @@ function Charts({ rows }: { rows: StrongCSVRow[] }) {
         <VolumeOverTime data={data.volumeByDay} />
       </ChartCard>
       <Placeholder label="Exercise frequency" />
-      <Placeholder label="1RM progress" />
+      <ChartCard title="1RM Progress" description="Estimated one-rep max over time">
+        <OneRMProgress data={data.dailyBest1RM} exercises={data.exercises} />
+      </ChartCard>
       <Placeholder label="Weekday heatmap" />
     </div>
   );
