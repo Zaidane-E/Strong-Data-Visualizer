@@ -23,6 +23,13 @@ export type ExerciseVolume = {
   totalVolumeKg: number;
 };
 
+export type DailyExerciseVolume = {
+  exerciseId: string;
+  /** ISO date string (YYYY-MM-DD) */
+  date: string;
+  totalVolumeKg: number;
+};
+
 /** Sum all non-null volumeKg values from a list of sets. */
 function sumVolume(sets: Set[]): number {
   let total = 0;
@@ -95,4 +102,18 @@ export function volumePerExercise(sets: Set[]): ExerciseVolume[] {
     exerciseId,
     totalVolumeKg,
   }));
+}
+
+/** Total volume per exercise per calendar day. */
+export function dailyVolumePerExercise(sets: Set[]): DailyExerciseVolume[] {
+  const map = new Map<string, number>();
+  for (const s of sets) {
+    if (s.volumeKg === null) continue;
+    const key = `${s.exerciseId}::${toDateKey(s.date)}`;
+    map.set(key, (map.get(key) ?? 0) + s.volumeKg);
+  }
+  return Array.from(map, ([key, totalVolumeKg]) => {
+    const [exerciseId, date] = key.split("::");
+    return { exerciseId, date, totalVolumeKg };
+  });
 }

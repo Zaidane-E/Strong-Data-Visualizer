@@ -9,6 +9,7 @@ import {
   dailyVolume,
   weeklyVolume,
   volumePerExercise,
+  dailyVolumePerExercise,
 } from "@/domain/analytics/volume";
 
 import {
@@ -48,6 +49,10 @@ export function useWorkoutData(rows: StrongCSVRow[]) {
   const volumeByDay = useMemo(() => dailyVolume(sets), [sets]);
   const volumeByWeek = useMemo(() => weeklyVolume(sets), [sets]);
   const volumeByExercise = useMemo(() => volumePerExercise(sets), [sets]);
+  const volumeByDayByExercise = useMemo(
+    () => dailyVolumePerExercise(sets),
+    [sets]
+  );
 
   // 1RM & maximums
   const estimated1RMs = useMemo(() => estimated1RMPerSet(sets), [sets]);
@@ -92,6 +97,7 @@ export function useWorkoutData(rows: StrongCSVRow[]) {
     volumeByDay,
     volumeByWeek,
     volumeByExercise,
+    volumeByDayByExercise,
 
     // 1RM & maximums
     estimated1RMs,
