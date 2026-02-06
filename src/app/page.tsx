@@ -8,6 +8,7 @@ import { useWorkoutData } from "@/state/useWorkoutData";
 import { ChartCard } from "@/components/charts/ChartCard";
 import { VolumeOverTime } from "@/components/charts/VolumeOverTime";
 import { OneRMProgress } from "@/components/charts/OneRMProgress";
+import { MaxWeightProgress } from "@/components/charts/MaxWeightProgress";
 
 type State =
   | { status: "idle" }
@@ -64,6 +65,9 @@ function Charts({ rows }: { rows: StrongCSVRow[] }) {
       <Placeholder label="Exercise frequency" />
       <ChartCard title="1RM Progress" description="Estimated one-rep max over time">
         <OneRMProgress data={data.dailyBest1RM} exercises={data.exercises} />
+      </ChartCard>
+      <ChartCard title="Max Weight Progress" description="Heaviest weight lifted per exercise over time">
+        <MaxWeightProgress data={data.maxWeightByDay} exercises={data.exercises} />
       </ChartCard>
       <Placeholder label="Weekday heatmap" />
     </div>
