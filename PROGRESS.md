@@ -49,8 +49,10 @@ Charts
 [X] Max Reps
 [ ] Total Volume Added
 [X] Total Volume per exercise
-[ ] Exercise frequency
+[X] Exercise frequency
+[X] Training days per week
 [ ] Weekday heatmap
+[ ] Session-based vs Time-based charts must be differentiated properly.
 
 Integration
 [ ] Wire charts to state

@@ -11,6 +11,8 @@ import { OneRMProgress } from "@/components/charts/OneRMProgress";
 import { MaxWeightProgress } from "@/components/charts/MaxWeightProgress";
 import { MaxRepsProgress } from "@/components/charts/MaxRepsProgress";
 import { ExerciseVolumeProgress } from "@/components/charts/ExerciseVolumeProgress";
+import { ExerciseFrequency } from "@/components/charts/ExerciseFrequency";
+import { TrainingDaysPerWeek } from "@/components/charts/TrainingDaysPerWeek";
 
 type State =
   | { status: "idle" }
@@ -67,7 +69,6 @@ function Charts({ rows }: { rows: StrongCSVRow[] }) {
       <ChartCard title="Exercise Volume" description="Daily volume per exercise over time">
         <ExerciseVolumeProgress data={data.volumeByDayByExercise} exercises={data.exercises} />
       </ChartCard>
-      <Placeholder label="Exercise frequency" />
       <ChartCard title="1RM Progress" description="Estimated one-rep max over time">
         <OneRMProgress data={data.dailyBest1RM} exercises={data.exercises} />
       </ChartCard>
@@ -76,6 +77,12 @@ function Charts({ rows }: { rows: StrongCSVRow[] }) {
       </ChartCard>
       <ChartCard title="Max Reps Progress" description="Most reps performed per exercise over time">
         <MaxRepsProgress data={data.maxRepsByDay} exercises={data.exercises} />
+      </ChartCard>
+      <ChartCard title="Exercise Frequency" description="Weekly sets per exercise over time">
+        <ExerciseFrequency data={data.exerciseSetsPerWeek} exercises={data.exercises} />
+      </ChartCard>
+      <ChartCard title="Training Days" description="Distinct training days per week">
+        <TrainingDaysPerWeek data={data.weeklyTrainingDays} />
       </ChartCard>
       <Placeholder label="Weekday heatmap" />
     </div>
