@@ -32,11 +32,11 @@ Input
 [X] Upload state handling (idle / loading / error)
 
 UI Primitives
-[ ] Button
-[ ] Card
-[ ] Select
-[ ] EmptyState
-[ ] LoadingState
+[X] Button
+[X] Card
+[X] Select
+[X] EmptyState
+[X] LoadingState
 
 Visualization Containers
 [ ] ChartCard wrapper
