@@ -16,6 +16,7 @@ import {
   bestDailyEstimated1RM,
   maxWeightPerWorkout,
   maxWeightPerDay,
+  maxRepsPerDay,
   allTimeMax,
 } from "@/domain/analytics/oneRM";
 
@@ -53,6 +54,7 @@ export function useWorkoutData(rows: StrongCSVRow[]) {
   const dailyBest1RM = useMemo(() => bestDailyEstimated1RM(sets), [sets]);
   const maxWeightByWorkout = useMemo(() => maxWeightPerWorkout(sets), [sets]);
   const maxWeightByDay = useMemo(() => maxWeightPerDay(sets), [sets]);
+  const maxRepsByDay = useMemo(() => maxRepsPerDay(sets), [sets]);
   const allTimeMaxWeight = useMemo(() => allTimeMax(sets), [sets]);
 
   // Frequency
@@ -96,6 +98,7 @@ export function useWorkoutData(rows: StrongCSVRow[]) {
     dailyBest1RM,
     maxWeightByWorkout,
     maxWeightByDay,
+    maxRepsByDay,
     allTimeMaxWeight,
 
     // Frequency

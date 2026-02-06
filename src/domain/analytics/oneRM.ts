@@ -31,6 +31,13 @@ export type WorkoutMaxWeight = {
   weightKg: number;
 };
 
+export type DailyMaxReps = {
+  exerciseId: string;
+  /** ISO date string (YYYY-MM-DD) */
+  date: string;
+  reps: number;
+};
+
 /** Epley formula: 1RM ≈ weightKg * (1 + reps / 30) */
 function epley(weightKg: number, reps: number): number {
   return weightKg * (1 + reps / 30);
@@ -107,6 +114,24 @@ export function maxWeightPerDay(sets: Set[]): DailyMaxWeight[] {
         exerciseId: s.exerciseId,
         date: toDateKey(s.date),
         weightKg: s.weightKg!,
+      });
+    }
+  }
+  return Array.from(map.values());
+}
+
+/** Max reps per exercise per day. */
+export function maxRepsPerDay(sets: Set[]): DailyMaxReps[] {
+  const map = new Map<string, DailyMaxReps>();
+  for (const s of sets) {
+    if (s.reps === null) continue;
+    const key = `${s.exerciseId}::${toDateKey(s.date)}`;
+    const existing = map.get(key);
+    if (!existing || s.reps > existing.reps) {
+      map.set(key, {
+        exerciseId: s.exerciseId,
+        date: toDateKey(s.date),
+        reps: s.reps,
       });
     }
   }
