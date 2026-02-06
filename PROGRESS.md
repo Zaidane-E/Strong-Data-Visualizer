@@ -39,7 +39,7 @@ UI Primitives
 [X] LoadingState
 
 Visualization Containers
-[ ] ChartCard wrapper
+[X] ChartCard wrapper
 [ ] MetricSummary grid
 
 Charts
