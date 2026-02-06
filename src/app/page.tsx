@@ -5,6 +5,8 @@ import type { StrongCSVRow } from "@/types/strongCSV";
 import { parseCSV } from "@/services/csv/parseCSV";
 import { UploadCSV } from "@/components/UploadCSV";
 import { useWorkoutData } from "@/state/useWorkoutData";
+import { ChartCard } from "@/components/charts/ChartCard";
+import { VolumeOverTime } from "@/components/charts/VolumeOverTime";
 
 type State =
   | { status: "idle" }
@@ -51,11 +53,13 @@ function Summary({ rows }: { rows: StrongCSVRow[] }) {
 }
 
 function Charts({ rows }: { rows: StrongCSVRow[] }) {
-  useWorkoutData(rows);
+  const data = useWorkoutData(rows);
 
   return (
-    <div className="grid grid-cols-2 gap-4">
-      <Placeholder label="Volume over time" />
+    <div className="grid grid-cols-1 gap-4">
+      <ChartCard title="Volume Over Time" description="Daily training volume in kg">
+        <VolumeOverTime data={data.volumeByDay} />
+      </ChartCard>
       <Placeholder label="Exercise frequency" />
       <Placeholder label="1RM progress" />
       <Placeholder label="Weekday heatmap" />
@@ -135,7 +139,7 @@ export default function Home() {
         {state.status === "ready" ? (
           <Charts rows={state.rows} />
         ) : (
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4">
             <Placeholder label="Volume over time" />
             <Placeholder label="Exercise frequency" />
             <Placeholder label="1RM progress" />
