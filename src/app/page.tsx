@@ -9,6 +9,7 @@ import { ChartCard } from "@/components/charts/ChartCard";
 import { VolumeOverTime } from "@/components/charts/VolumeOverTime";
 import { OneRMProgress } from "@/components/charts/OneRMProgress";
 import { MaxWeightProgress } from "@/components/charts/MaxWeightProgress";
+import { MaxRepsProgress } from "@/components/charts/MaxRepsProgress";
 
 type State =
   | { status: "idle" }
@@ -68,6 +69,9 @@ function Charts({ rows }: { rows: StrongCSVRow[] }) {
       </ChartCard>
       <ChartCard title="Max Weight Progress" description="Heaviest weight lifted per exercise over time">
         <MaxWeightProgress data={data.maxWeightByDay} exercises={data.exercises} />
+      </ChartCard>
+      <ChartCard title="Max Reps Progress" description="Most reps performed per exercise over time">
+        <MaxRepsProgress data={data.maxRepsByDay} exercises={data.exercises} />
       </ChartCard>
       <Placeholder label="Weekday heatmap" />
     </div>
