@@ -42,7 +42,9 @@ export function VolumeOverTimeChart({ data }: Props) {
         backgroundColor: "rgba(24, 24, 27, 0.1)",
         fill: true,
         tension: 0.3,
-        pointRadius: 2,
+        pointRadius: 3,
+        pointHitRadius: 20,
+        pointHoverRadius: 5,
       },
     ],
   };
@@ -50,6 +52,7 @@ export function VolumeOverTimeChart({ data }: Props) {
   const options: ChartOptions<"line"> = {
     responsive: true,
     maintainAspectRatio: false,
+    animation: false,
     interaction: {
       mode: "index",
       intersect: false,
@@ -59,6 +62,8 @@ export function VolumeOverTimeChart({ data }: Props) {
       tooltip: {
         mode: "index",
         intersect: false,
+        position: "nearest",
+        caretPadding: 8,
         callbacks: {
           label: (ctx) => {
             const val = ctx.parsed.y;
@@ -70,9 +75,10 @@ export function VolumeOverTimeChart({ data }: Props) {
         pan: {
           enabled: true,
           mode: "x",
+          threshold: 5,
         },
         zoom: {
-          wheel: { enabled: true },
+          wheel: { enabled: true, speed: 0.1 },
           pinch: { enabled: true },
           mode: "x",
         },
@@ -88,7 +94,8 @@ export function VolumeOverTimeChart({ data }: Props) {
         ticks: { maxTicksLimit: 8, font: { size: 10 } },
       },
       y: {
-        beginAtZero: true,
+        min: 0,
+        max: maxVolume * 1.1,
         grid: { color: "#f4f4f5" },
         ticks: {
           font: { size: 10 },
