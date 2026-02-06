@@ -29,7 +29,7 @@ Scaffolding
 
 Input
 [X] CSV upload component
-[ ] Upload state handling (idle / loading / error)
+[X] Upload state handling (idle / loading / error)
 
 UI Primitives
 [ ] Button
