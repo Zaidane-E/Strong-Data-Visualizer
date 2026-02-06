@@ -1,3 +1,17 @@
+"use client";
+
+import { useState } from "react";
+import type { StrongCSVRow } from "@/types/strongCSV";
+import { parseCSV } from "@/services/csv/parseCSV";
+import { UploadCSV } from "@/components/UploadCSV";
+import { useWorkoutData } from "@/state/useWorkoutData";
+
+type State =
+  | { status: "idle" }
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "ready"; rows: StrongCSVRow[] };
+
 function Card({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <section className="rounded border border-zinc-200 bg-white p-4">
@@ -15,31 +29,119 @@ function Placeholder({ label }: { label: string }) {
   );
 }
 
+function Summary({ rows }: { rows: StrongCSVRow[] }) {
+  const data = useWorkoutData(rows);
+
+  return (
+    <div className="grid grid-cols-3 gap-4">
+      <div className="rounded bg-zinc-50 p-4 text-center">
+        <p className="text-2xl font-semibold text-zinc-900">{data.workouts.length}</p>
+        <p className="text-xs text-zinc-500">Workouts</p>
+      </div>
+      <div className="rounded bg-zinc-50 p-4 text-center">
+        <p className="text-2xl font-semibold text-zinc-900">{data.sets.length}</p>
+        <p className="text-xs text-zinc-500">Sets</p>
+      </div>
+      <div className="rounded bg-zinc-50 p-4 text-center">
+        <p className="text-2xl font-semibold text-zinc-900">{data.exercises.length}</p>
+        <p className="text-xs text-zinc-500">Exercises</p>
+      </div>
+    </div>
+  );
+}
+
+function Charts({ rows }: { rows: StrongCSVRow[] }) {
+  useWorkoutData(rows);
+
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      <Placeholder label="Volume over time" />
+      <Placeholder label="Exercise frequency" />
+      <Placeholder label="1RM progress" />
+      <Placeholder label="Weekday heatmap" />
+    </div>
+  );
+}
+
 export default function Home() {
+  const [state, setState] = useState<State>({ status: "idle" });
+
+  async function handleFileSelect(file: File) {
+    setState({ status: "loading" });
+    try {
+      const rows = await parseCSV(file);
+      setState({ status: "ready", rows });
+    } catch (err) {
+      setState({
+        status: "error",
+        message: err instanceof Error ? err.message : "Failed to parse CSV",
+      });
+    }
+  }
+
+  function handleReset() {
+    setState({ status: "idle" });
+  }
+
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       {/* Upload Area */}
       <Card title="Upload">
-        <Placeholder label="CSV upload zone" />
+        {state.status === "idle" && (
+          <UploadCSV onFileSelect={handleFileSelect} />
+        )}
+        {state.status === "loading" && (
+          <p className="text-sm text-zinc-500">Loading...</p>
+        )}
+        {state.status === "error" && (
+          <div className="space-y-2">
+            <p className="text-sm text-red-600">{state.message}</p>
+            <button
+              onClick={handleReset}
+              className="text-sm text-zinc-500 underline hover:text-zinc-700"
+            >
+              Try again
+            </button>
+          </div>
+        )}
+        {state.status === "ready" && (
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-zinc-600">CSV loaded successfully</p>
+            <button
+              onClick={handleReset}
+              className="text-sm text-zinc-500 underline hover:text-zinc-700"
+            >
+              Upload different file
+            </button>
+          </div>
+        )}
       </Card>
 
       {/* Summary Section */}
       <Card title="Summary">
-        <div className="grid grid-cols-3 gap-4">
-          <Placeholder label="Total workouts" />
-          <Placeholder label="Total sets" />
-          <Placeholder label="Total exercises" />
-        </div>
+        {state.status === "ready" ? (
+          <Summary rows={state.rows} />
+        ) : (
+          <div className="grid grid-cols-3 gap-4">
+            <Placeholder label="Total workouts" />
+            <Placeholder label="Total sets" />
+            <Placeholder label="Total exercises" />
+          </div>
+        )}
       </Card>
 
       {/* Charts Section */}
       <Card title="Charts">
-        <div className="grid grid-cols-2 gap-4">
-          <Placeholder label="Volume over time" />
-          <Placeholder label="Exercise frequency" />
-          <Placeholder label="1RM progress" />
-          <Placeholder label="Weekday heatmap" />
-        </div>
+        {state.status === "ready" ? (
+          <Charts rows={state.rows} />
+        ) : (
+          <div className="grid grid-cols-2 gap-4">
+            <Placeholder label="Volume over time" />
+            <Placeholder label="Exercise frequency" />
+            <Placeholder label="1RM progress" />
+            <Placeholder label="Weekday heatmap" />
+          </div>
+        )}
       </Card>
     </div>
   );
