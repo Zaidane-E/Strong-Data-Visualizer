@@ -10,6 +10,7 @@ import { VolumeOverTime } from "@/components/charts/VolumeOverTime";
 import { OneRMProgress } from "@/components/charts/OneRMProgress";
 import { MaxWeightProgress } from "@/components/charts/MaxWeightProgress";
 import { MaxRepsProgress } from "@/components/charts/MaxRepsProgress";
+import { ExerciseVolumeProgress } from "@/components/charts/ExerciseVolumeProgress";
 
 type State =
   | { status: "idle" }
@@ -62,6 +63,9 @@ function Charts({ rows }: { rows: StrongCSVRow[] }) {
     <div className="grid grid-cols-1 gap-4">
       <ChartCard title="Volume Over Time" description="Daily training volume in kg">
         <VolumeOverTime data={data.volumeByDay} />
+      </ChartCard>
+      <ChartCard title="Exercise Volume" description="Daily volume per exercise over time">
+        <ExerciseVolumeProgress data={data.volumeByDayByExercise} exercises={data.exercises} />
       </ChartCard>
       <Placeholder label="Exercise frequency" />
       <ChartCard title="1RM Progress" description="Estimated one-rep max over time">

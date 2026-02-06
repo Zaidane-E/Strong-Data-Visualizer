@@ -48,7 +48,7 @@ Charts
 [X] Max Weight Progress
 [X] Max Reps
 [ ] Total Volume Added
-[ ] Total Volume per exercise
+[X] Total Volume per exercise
 [ ] Exercise frequency
 [ ] Weekday heatmap
 
